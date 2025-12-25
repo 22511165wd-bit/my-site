@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>吃饭集章卡</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      text-align: center;
+      padding: 30px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 360px;
+      margin: auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .stamps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .stamp {
+      width: 60px;
+      height: 60px;
+      border: 2px dashed #ccc;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #ff6b6b;
+    }
+    .stamp.active {
+      border: none;
+      background: #ffecec;
+    }
+    button {
+      padding: 10px 16px;
+      margin: 8px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .eat-btn {
+      background: #ff6b6b;
+      color: white;
+    }
+    .upload-btn {
+      background: #4dabf7;
+      color: white;
+    }
+    img {
+      margin-top: 10px;
+      max-width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>🍚 吃饭集章卡</h2>
+
+    <div class="stamps" id="stamps"></div>
+
+    <button class="eat-btn" onclick="eatMeal()">吃好饭</button>
+
+    <br>
+
+    <label>
+      <button class="upload-btn">上传照片</button>
+      <input type="file" accept="image/*" hidden onchange="previewImage(event)">
+    </label>
+
+    <div id="photo"></div>
+  </div>
+
+  <script>
+    const maxStamps = 10;
+    let count = localStorage.getItem("mealCount")
+      ? parseInt(localStorage.getItem("mealCount"))
+      : 0;
+
+    const stampsDiv = document.getElementById("stamps");
+
+    function renderStamps() {
+      stampsDiv.innerHTML = "";
+      for (let i = 0; i < maxStamps; i++) {
+        const div = document.createElement("div");
+        div.className = "stamp";
+        if (i < count) {
+          div.classList.add("active");
+          div.textContent = "✅";
+        }
+        stampsDiv.appendChild(div);
+      }
+    }
+
+    function eatMeal() {
+      if (count >= maxStamps) {
+        alert("🎉 已经集满 10 次啦！");
+        return;
+      }
+      count++;
+      localStorage.setItem("mealCount", count);
+      renderStamps();
+    }
+
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      const photoDiv = document.getElementById("photo");
+      photoDiv.innerHTML = "";
+      photoDiv.appendChild(img);
+    }
+
+    renderStamps();
+  </script>
+
+</body>
+</html>
